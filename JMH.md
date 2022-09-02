@@ -5,12 +5,12 @@ Your [JMH](https://github.com/openjdk/jmh) benchmarks can generate a number of J
 ## Running the JMH report application
 
 To run the benchmark report app on JMH-produced JSON files, you have to prepare
-a configuration file and execute:
+an XML configuration file and execute:
 
 1) `./gradlew build uberjar`
 2) `java -jar carte-jmh/build/libs/carte-jmh-<version>-all.jar --config=<path-to-config-file> *.json`
 
-Rather than describing all the elements in the configuration file, it is probably easier to use a real example.
+The generic elements of the XML configuration file are described in the [Configuration](https://github.com/css4j/carte/wiki/Configuration) page, but Carte-JMH adds its own configurations that are better explained with a real example.
 
 <br/>
 
@@ -18,7 +18,11 @@ Rather than describing all the elements in the configuration file, it is probabl
 
 https://github.com/css4j/carte/blob/master/carte-jmh/examples/sac-benchmark.xml
 
-As described in the Wiki Home, it has a `<reportdef>` element with a `<name>` child.
+As described in the [Configuration](https://github.com/css4j/carte/wiki/Configuration) page, the root is a `<reportdef>` element with a `<name>` child.
+
+```xml
+<name>SAC benchmarks</name>
+```
 
 Then, look at the following lines that declare a benchmark based on [SACBenchmark.java](https://github.com/css4j/benchmark/blob/css4j-1.x/src/io/sf/carte/mark/css/SACBenchmark.java):
 
@@ -62,11 +66,12 @@ Now, give a description to the units:
         <unit-title unit-id="ns/op">Average time per operation (ns)</unit-title>
     </units>
 ```
+
+<br/>
+
 ### The document stores
 
-- The element with a `fileStore` id tells that the directory `~/www/css4j.github.io/benchmark` would be a `FileStore` containing the fallback images.
-
-- In the element with `documentStore` id of that file, it is configured that the file `~/www/css4j.github.io/sac-mark.html` is a `DocumentStore` where the SVG graphs will be put.
+The `<storage>` element declares the different data/graph stores (see the [Configuration](https://github.com/css4j/carte/wiki/Configuration) page for more details):
 
 ```xml
     <storage>
@@ -82,7 +87,15 @@ Now, give a description to the units:
     </storage>
 ```
 
-All that you have to do is to download your copy of the `sac-mark.html` file and modify the paths in `sac-benchmark.xml` as necessary.
+- The element with a `fileStore` id tells that the directory `~/www/css4j.github.io/benchmark` would be a `FileStore` containing the fallback images.
+
+- In the element with `documentStore` id of that file, it is configured that the file `~/www/css4j.github.io/sac-mark.html` is a `DocumentStore` where the SVG graphs will be put.
+
+<br/>
+
+### Test run
+
+To produce the SAC tables and graphs on your own, all that you have to do is to download your copy of the `sac-mark.html` file and modify the paths in `sac-benchmark.xml` as necessary.
 
 Then you could prepare a small script called `sac-benchmark-charts.sh` and put it in `carte-jmh/examples`:
 
@@ -97,4 +110,6 @@ cd carte-jmh/examples
 ./sac-benchmark-charts.sh sac*.json
 ```
 
-And you will reproduce the JMH charts.
+And you will reproduce the SAC JMH charts.
+
+The `examples` directory contains a similar [`benchmark-charts.sh`](https://github.com/css4j/carte/blob/master/carte-jmh/examples/benchmark-charts.sh) script that produces the DOM benchmarks instead.
